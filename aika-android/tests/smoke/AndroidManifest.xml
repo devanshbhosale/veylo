@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.aika.match.smoke">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+  <application android:label="Aika isolated smoke" android:debuggable="true" />
+  <instrumentation android:name="dev.aika.match.smoke.SmokeInstrumentation" android:targetPackage="dev.aika.match" android:label="Aika native smoke" />
+</manifest>
