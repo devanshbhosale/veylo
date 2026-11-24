@@ -48,7 +48,7 @@ const classes=readdirSync(join(build,'classes/dev/aika/match')).filter(name=>nam
 java('java',['-cp',join(tools,'lib/d8.jar'),'com.android.tools.r8.D8','--lib',android,'--min-api','29','--output',join(build,'dex'),...classes,...dependencyFiles]);
 mkdirSync(join(build,'assets'),{recursive:true});copyFileSync(resolve(root,'../aika/web/assets/sample-commentary.wav'),join(build,'assets/capture-self-test.wav'));
 run(join(tools,'aapt2'+suffix),['compile','--dir',join(root,'res'),'-o',join(build,'resources.zip')]);
-run(join(tools,'aapt2'+suffix),['link','--manifest',join(root,'AndroidManifest.xml'),'-I',android,join(build,'resources.zip'),'-A',join(build,'assets'),'-0','wav','-o',join(build,'unsigned.apk'),'--min-sdk-version','29','--target-sdk-version','35','--version-code','10','--version-name','0.8.0']);
+run(join(tools,'aapt2'+suffix),['link','--manifest',join(root,'AndroidManifest.xml'),'-I',android,join(build,'resources.zip'),'-A',join(build,'assets'),'-0','wav','-o',join(build,'unsigned.apk'),'--min-sdk-version','29','--target-sdk-version','35','--version-code','11','--version-name','0.8.1']);
 java('jar',['uf',join(build,'unsigned.apk'),'-C',join(build,'dex'),'classes.dex']);
 run(join(tools,'zipalign'+suffix),['-f','-p','4',join(build,'unsigned.apk'),join(build,'aligned.apk')]);
 const key=join(build,'debug.keystore');
@@ -59,7 +59,7 @@ java('java',['-jar',join(tools,'lib/apksigner.jar'),'sign','--ks',key,'--ks-pass
 const verification=java('java',['-jar',join(tools,'lib/apksigner.jar'),'verify','--verbose',apk]);
 const target=resolve(root,'../aika/web/downloads');mkdirSync(target,{recursive:true});copyFileSync(apk,join(target,'aika-android-debug.apk'));
 const hash=createHash('sha256').update(readFileSync(apk)).digest('hex');writeFileSync(join(target,'aika-android-debug.apk.sha256'),`${hash}  aika-android-debug.apk\n`);
-for(const name of ['veylo-android-0.8.0-debug.apk','veylo-android-debug.apk']){
+for(const name of ['veylo-android-0.8.1-debug.apk','veylo-android-debug.apk']){
   copyFileSync(apk,join(target,name));writeFileSync(join(target,name+'.sha256'),`${hash}  ${name}\n`);
 }
 writeFileSync(join(build,'verification.txt'),verification+'\n'+run(join(tools,'aapt2'+suffix),['dump','badging',apk]));

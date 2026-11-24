@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
     }
     private void showAbout(){
         LinearLayout content=newPage(ABOUT);pageHeader(content,"About Veylo",SETTINGS_PAGE);
-        add(content,text("Veylo",28,true,teal),24);body(content,"Hear it in your language.");body(content,"Demo prototype · version 0.8.0");body(content,"Audio you share for live translation is sent for translation. Stop ends sharing. Some players restrict audio capture.");
+        add(content,text("Veylo",28,true,teal),24);body(content,"Hear it in your language.");body(content,"Demo prototype · version 0.8.1");body(content,"Audio you share for live translation is sent for translation. Stop ends sharing. Some players restrict audio capture.");
         addButton(content,"Open website",false,v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://veylo-demo.vercel.app")));}catch(RuntimeException error){outcome("No browser is available.");}});
         status=text(localMessage,14,false,muted);add(content,status,14);
     }
