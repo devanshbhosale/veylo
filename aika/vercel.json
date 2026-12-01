@@ -1,0 +1,173 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/downloads/veylo-android-0.8.1-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=veylo-android-0.8.1-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/veylo-android-0.8.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=veylo-android-0.8.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/veylo-android-0.7.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=veylo-android-0.7.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/veylo-android-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=veylo-android-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.6.2-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.6.2-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.6.1-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.6.1-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.6.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.6.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.5.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.5.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.3.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.3.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/aika-android-0.4.0-debug.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=aika-android-0.4.0-debug.apk"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(), camera=(), display-capture=(self)"
+        }
+      ]
+    }
+  ]
+}

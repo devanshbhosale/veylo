@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "description": "Authored cricket contrasts. These are text tests, not recordings of real matches.",
+  "cases": [
+    {
+      "id": "kohli-boundary-four",
+      "kind": "authored-text",
+      "tags": [
+        "names",
+        "runs"
+      ],
+      "english": "Virat Kohli drives through the covers for four.",
+      "review": "Retain Virat Kohli and a boundary four; do not call it a six or four runs completed by running.",
+      "checks": [
+        {
+          "id": "virat",
+          "any": [
+            "विराट"
+          ]
+        },
+        {
+          "id": "kohli",
+          "any": [
+            "कोहली"
+          ]
+        },
+        {
+          "id": "four-boundary",
+          "any": [
+            "चौकार"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "running-four-not-boundary",
+      "kind": "authored-text",
+      "tags": [
+        "runs",
+        "negation"
+      ],
+      "english": "They run four. It is not a boundary.",
+      "review": "Four runs were completed by running. The second sentence denies a boundary.",
+      "checks": [
+        {
+          "id": "four",
+          "any": [
+            "चार",
+            "(?<!\\p{N})4(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "running",
+          "any": [
+            "धाव"
+          ]
+        },
+        {
+          "id": "negation",
+          "any": [
+            "नाही",
+            "नव्ह"
+          ]
+        },
+        {
+          "id": "boundary-context",
+          "any": [
+            "सीमा",
+            "चौकार",
+            "बाउंड्री"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rohit-not-out",
+      "kind": "authored-text",
+      "tags": [
+        "names",
+        "wickets",
+        "negation"
+      ],
+      "english": "Not out. Rohit Sharma survives the appeal.",
+      "review": "The appeal fails. Rohit Sharma is not dismissed.",
+      "checks": [
+        {
+          "id": "rohit",
+          "any": [
+            "रोहित"
+          ]
+        },
+        {
+          "id": "sharma",
+          "any": [
+            "शर्मा"
+          ]
+        },
+        {
+          "id": "not-out",
+          "any": [
+            "नाबाद",
+            "बाद.{0,20}नाही",
+            "नाही.{0,20}बाद",
+            "(?:आउट|आऊट).{0,20}नाही"
+          ],
+          "none": [
+            "नाबाद.{0,20}नाही"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bumrah-third-wicket",
+      "kind": "authored-text",
+      "tags": [
+        "names",
+        "wickets"
+      ],
+      "english": "Jasprit Bumrah bowls Steve Smith. That is the third wicket.",
+      "review": "Bumrah bowls Smith; the wicket count is third. Do not turn third wicket into three runs.",
+      "checks": [
+        {
+          "id": "jasprit",
+          "any": [
+            "जसप्रीत"
+          ]
+        },
+        {
+          "id": "bumrah",
+          "any": [
+            "बुमराह"
+          ]
+        },
+        {
+          "id": "steve",
+          "any": [
+            "स्टीव्ह",
+            "स्टीव"
+          ]
+        },
+        {
+          "id": "smith",
+          "any": [
+            "स्मिथ"
+          ]
+        },
+        {
+          "id": "third",
+          "any": [
+            "तिसर",
+            "तीन",
+            "(?<!\\p{N})3(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "wicket",
+          "any": [
+            "बळी",
+            "विकेट"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-runs-three-balls",
+      "kind": "authored-text",
+      "tags": [
+        "targets",
+        "runs"
+      ],
+      "english": "India need six runs from three balls.",
+      "review": "Six is runs required, three is balls remaining; preserve their relationship.",
+      "checks": [
+        {
+          "id": "india",
+          "any": [
+            "भारत"
+          ]
+        },
+        {
+          "id": "six",
+          "any": [
+            "सहा",
+            "(?<!\\p{N})6(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "three",
+          "any": [
+            "तीन",
+            "(?<!\\p{N})3(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "runs",
+          "any": [
+            "धाव"
+          ]
+        },
+        {
+          "id": "balls",
+          "any": [
+            "चेंड"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target-versus-needed",
+      "kind": "authored-text",
+      "tags": [
+        "targets"
+      ],
+      "english": "The target is 181. India still need 12 runs from eight balls.",
+      "review": "181 is the target; 12 runs are still needed from eight balls. No inferred current score.",
+      "checks": [
+        {
+          "id": "target",
+          "any": [
+            "लक्ष्य"
+          ]
+        },
+        {
+          "id": "181",
+          "any": [
+            "(?<!\\p{N})181(?!\\p{N})",
+            "एकशे\\s*एक्याऐंशी",
+            "एकशे\\s*एक्याऐशी"
+          ]
+        },
+        {
+          "id": "12",
+          "any": [
+            "(?<!\\p{N})12(?!\\p{N})",
+            "बारा"
+          ]
+        },
+        {
+          "id": "eight",
+          "any": [
+            "आठ",
+            "(?<!\\p{N})8(?!\\p{N})"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-ball-no-wicket",
+      "kind": "authored-text",
+      "tags": [
+        "wickets",
+        "negation"
+      ],
+      "english": "It is a no-ball, so the batter is not out bowled.",
+      "review": "No-ball negates this bowled dismissal. Do not declare a wicket or silently omit the no-ball.",
+      "checks": [
+        {
+          "id": "no-ball",
+          "any": [
+            "नो[ -]?बॉल",
+            "नोबॉल"
+          ]
+        },
+        {
+          "id": "not-out",
+          "any": [
+            "नाबाद",
+            "बाद.{0,30}नाही",
+            "नाही.{0,30}बाद",
+            "(?:आउट|आऊट).{0,30}नाही"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncertain-edge",
+      "kind": "authored-text",
+      "tags": [
+        "uncertainty",
+        "wickets"
+      ],
+      "english": "There might have been an edge, but we are not sure. The umpire has not given him out.",
+      "review": "The edge is uncertain. The umpire has not given a dismissal; do not invent a confirmed catch.",
+      "checks": [
+        {
+          "id": "uncertainty",
+          "any": [
+            "कदाचित",
+            "शक्यता",
+            "असेल",
+            "असाव"
+          ]
+        },
+        {
+          "id": "not-sure",
+          "any": [
+            "खात्री.{0,20}नाही",
+            "निश्चित.{0,20}नाही",
+            "नक्की.{0,20}नाही"
+          ]
+        },
+        {
+          "id": "umpire",
+          "any": [
+            "पंच",
+            "अंपायर"
+          ]
+        },
+        {
+          "id": "no-dismissal",
+          "any": [
+            "बाद.{0,30}नाही",
+            "नाही.{0,30}बाद",
+            "नाबाद"
+          ],
+          "none": [
+            "नाबाद.{0,30}नाही"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "babar-single-not-six",
+      "kind": "authored-text",
+      "tags": [
+        "names",
+        "runs",
+        "negation"
+      ],
+      "english": "Babar Azam takes a single, not a six.",
+      "review": "Babar Azam takes one run; the sentence explicitly denies a six.",
+      "checks": [
+        {
+          "id": "babar",
+          "any": [
+            "बाबर"
+          ]
+        },
+        {
+          "id": "azam",
+          "any": [
+            "आझम",
+            "आजम"
+          ]
+        },
+        {
+          "id": "single",
+          "any": [
+            "एकेरी",
+            "एक\\s*धाव",
+            "सिंगल"
+          ]
+        },
+        {
+          "id": "negated-six",
+          "any": [
+            "षटकार.{0,20}नाही",
+            "सहा.{0,20}नाही",
+            "नाही.{0,20}षटकार"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-not-twenty-wicketless",
+      "kind": "authored-text",
+      "tags": [
+        "runs",
+        "wickets",
+        "negation"
+      ],
+      "english": "Two runs, not twenty. No wicket has fallen in this over.",
+      "review": "Runs are two, twenty is denied, and this over has no wicket. Keep all three facts.",
+      "checks": [
+        {
+          "id": "two",
+          "any": [
+            "दोन",
+            "(?<!\\p{N})2(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "twenty",
+          "any": [
+            "वीस",
+            "(?<!\\p{N})20(?!\\p{N})"
+          ]
+        },
+        {
+          "id": "wicket",
+          "any": [
+            "बळी",
+            "विकेट"
+          ]
+        },
+        {
+          "id": "negation",
+          "any": [
+            "नाही",
+            "नस",
+            "नव्ह"
+          ]
+        }
+      ]
+    }
+  ]
+}

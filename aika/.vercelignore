@@ -1,0 +1,11 @@
+.env*
+.git/
+.openai/
+.vercel/
+tests/
+README.md
+scripts/create-sample.ps1
+scripts/setup.html
+scripts/dev.mjs
+scripts/deploy.mjs
+scripts/sync-secrets.mjs

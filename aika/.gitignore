@@ -1,0 +1,10 @@
+dist/
+site.tar.gz
+.vercel/
+.env*
+!.env.example
+node_modules/
+test-results/
+
+.vercel
+.env*
